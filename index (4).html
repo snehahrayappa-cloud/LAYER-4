@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ARIA — AI Mental Wellness Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   ARIA  —  Professional Mental Wellness AI
+   Design: Corporate Dark · Precision Grid · Electric Teal & Sapphire
+   Font:  Syne (display) · DM Sans (body)
+═══════════════════════════════════════════════════════════════ */
+:root {
+  --ink:        #050810;
+  --ink2:       #080d1c;
+  --panel:      #0b1120;
+  --raised:     #0f1830;
+  --glass:      rgba(11,17,32,0.82);
+  --edge:       rgba(255,255,255,0.06);
+  --edge2:      rgba(255,255,255,0.11);
+
+  --teal:       #00d4b8;
+  --teal-dim:   rgba(0,212,184,0.15);
+  --teal-glow:  rgba(0,212,184,0.25);
+  --sapphire:   #4f8cff;
+  --sapphire-dim:rgba(79,140,255,0.15);
+  --violet:     #a855f7;
+  --rose:       #f43f7e;
+  --amber:      #f59e0b;
+  --emerald:    #10b981;
+
+  --text:       #e8efff;
+  --text2:      #7b8db8;
+  --text3:      #3d4f72;
+
+  --user-bg:    linear-gradient(135deg,#1a3a6b 0%,#0f2040 100%);
+  --bot-bg:     rgba(15,24,48,0.9);
+
+  --font-d:     'Syne', system-ui, sans-serif;
+  --font-b:     'DM Sans', system-ui, sans-serif;
+
+  --ease:       cubic-bezier(.4,0,.2,1);
+  --spring:     cubic-bezier(.34,1.56,.64,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;height:100%;}
+body{
+  font-family:var(--font-b);
+  background:var(--ink);
+  color:var(--text);
+  height:100vh;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+}
+
+/* ── Precision Grid Background ──────────────────────────────── */
+.scene-bg {
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.grid-major {
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,184,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,184,0.04) 1px, transparent 1px);
+  background-size:80px 80px;
+}
+.grid-minor {
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size:20px 20px;
+}
+.radial-vignette {
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 70% at 50% 50%, transparent 30%, var(--ink) 100%);
+}
+.corner-glow {
+  position:absolute;
+  width:400px;height:400px;border-radius:50%;
+  filter:blur(120px);pointer-events:none;
+  opacity:0.35;
+  animation:cornerPulse 8s ease-in-out infinite alternate;
+}
+.corner-glow.tl{top:-120px;left:-80px;background:radial-gradient(circle,rgba(0,212,184,0.4),transparent 70%);}
+.corner-glow.br{bottom:-120px;right:-80px;background:radial-gradient(circle,rgba(79,140,255,0.4),transparent 70%);animation-delay:-4s;}
+@keyframes cornerPulse{
+  from{opacity:0.25;transform:scale(1);}
+  to{opacity:0.45;transform:scale(1.15);}
+}
+
+/* ── Scan line ──────────────────────────────────────────────── */
+.scanline {
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+  opacity:0.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ROBOT — Full-body SVG character in background
+═══════════════════════════════════════════════════════════════ */
+.robot-stage {
+  position:fixed;
+  right:0; bottom:0;
+  width:480px;height:680px;
+  z-index:2;
+  pointer-events:none;
+  transform:translateX(40px);
+  animation:robotEntry 1.2s cubic-bezier(.22,1,.36,1) 0.3s both;
+}
+@keyframes robotEntry{
+  from{opacity:0;transform:translateX(120px) translateY(20px);}
+  to{opacity:1;transform:translateX(40px) translateY(0);}
+}
+
+/* Robot idle float */
+.robot-body-group {
+  animation:robotFloat 5s ease-in-out infinite alternate;
+  transform-origin:center bottom;
+}
+@keyframes robotFloat{
+  from{transform:translateY(0);}
+  to{transform:translateY(-18px);}
+}
+
+/* Glow ring behind robot */
+.robot-glow-ring {
+  position:absolute;
+  width:320px;height:320px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,184,0.12) 0%,transparent 70%);
+  bottom:60px;left:50%;
+  transform:translateX(-50%);
+  filter:blur(30px);
+  animation:glowBreath 4s ease-in-out infinite alternate;
+}
+@keyframes glowBreath{
+  from{opacity:0.5;transform:translateX(-50%) scale(0.9);}
+  to{opacity:1;transform:translateX(-50%) scale(1.1);}
+}
+
+/* Robot shadow */
+.robot-shadow {
+  position:absolute;
+  bottom:30px;left:50%;
+  transform:translateX(-50%);
+  width:160px;height:20px;
+  border-radius:50%;
+  background:rgba(0,212,184,0.08);
+  filter:blur(12px);
+  animation:shadowScale 5s ease-in-out infinite alternate;
+}
+@keyframes shadowScale{
+  from{width:140px;opacity:0.5;}
+  to{width:180px;opacity:0.8;}
+}
+
+/* Eye glow when speaking */
+.robot-eye { transition:all 0.3s; }
+.robot-speaking .robot-eye {
+  filter:drop-shadow(0 0 6px #00d4b8) drop-shadow(0 0 12px #00d4b8);
+}
+
+/* Mouth animation */
+.mouth-bar { transition:all 0.15s ease; }
+
+/* Body pulse when speaking */
+.robot-core-glow { animation:corePulse 3s ease-in-out infinite; }
+@keyframes corePulse{
+  0%,100%{opacity:0.6;}50%{opacity:1;}
+}
+.speaking .robot-core-glow { animation:coreSpeaking 0.4s ease-in-out infinite alternate; }
+@keyframes coreSpeaking{
+  from{opacity:0.5;r:22;}
+  to{opacity:1;r:28;}
+}
+
+/* Antenna blink */
+.antenna-light { animation:antennaBlink 2s ease-in-out infinite; }
+@keyframes antennaBlink{
+  0%,100%{opacity:1;}
+  50%{opacity:0.2;}
+}
+.speaking .antenna-light { animation:antennaTalk 0.3s ease-in-out infinite alternate; }
+@keyframes antennaTalk{
+  from{r:4;opacity:0.7;}
+  to{r:7;opacity:1;}
+}
+
+/* Circuit lines on robot arm */
+.circuit-line {
+  stroke-dasharray:30;
+  stroke-dashoffset:30;
+  animation:circuitDraw 2s ease-in-out infinite;
+}
+@keyframes circuitDraw{
+  0%{stroke-dashoffset:30;opacity:0;}
+  50%{stroke-dashoffset:0;opacity:1;}
+  100%{stroke-dashoffset:-30;opacity:0;}
+}
+
+/* Emotion color override */
+body.emotion-happy   .robot-accent { stroke:#f59e0b!important; fill:rgba(245,158,11,0.15)!important; }
+body.emotion-sad     .robot-accent { stroke:#4f8cff!important; fill:rgba(79,140,255,0.15)!important; }
+body.emotion-stressed .robot-accent { stroke:#a855f7!important; fill:rgba(168,85,247,0.15)!important; }
+body.emotion-angry   .robot-accent { stroke:#f43f7e!important; fill:rgba(244,63,126,0.15)!important; }
+body.emotion-happy   .robot-core-glow { fill:#f59e0b!important; }
+body.emotion-sad     .robot-core-glow { fill:#4f8cff!important; }
+body.emotion-stressed .robot-core-glow { fill:#a855f7!important; }
+body.emotion-angry   .robot-core-glow { fill:#f43f7e!important; }
+
+/* ═══════════════════════════════════════════════════════════════
+   LAYOUT SHELL
+═══════════════════════════════════════════════════════════════ */
+.shell {
+  position:relative;z-index:10;
+  display:flex;height:100vh;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────── */
+.sidebar {
+  width:270px;min-width:270px;height:100vh;
+  background:rgba(5,8,16,0.75);
+  backdrop-filter:blur(32px) saturate(1.5);
+  -webkit-backdrop-filter:blur(32px) saturate(1.5);
+  border-right:1px solid var(--edge);
+  display:flex;flex-direction:column;
+  padding:28px 18px;gap:24px;
+  overflow-y:auto;overflow-x:hidden;
+  transition:transform .35s var(--ease);
+  z-index:20;position:relative;
+}
+.sidebar::after {
+  content:'';
+  position:absolute;top:0;right:0;
+  width:1px;height:100%;
+  background:linear-gradient(to bottom,transparent,var(--teal),transparent);
+  opacity:0.3;
+}
+.sidebar::-webkit-scrollbar{width:2px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--edge2);border-radius:99px;}
+
+/* Brand */
+.brand {
+  display:flex;align-items:center;gap:12px;padding:2px 4px;
+}
+.brand-logo {
+  width:40px;height:40px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(0,212,184,0.12),rgba(79,140,255,0.12));
+  border:1px solid rgba(0,212,184,0.3);
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 20px rgba(0,212,184,0.2);
+}
+.brand-name {
+  font-family:var(--font-d);
+  font-size:1.4rem;font-weight:800;
+  letter-spacing:.04em;
+  background:linear-gradient(90deg,var(--teal),var(--sapphire));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.brand-tagline {
+  font-size:.62rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text3);padding:0 4px;
+}
+
+/* New chat button */
+.btn-new {
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;padding:12px 16px;
+  background:rgba(0,212,184,0.08);
+  border:1px solid rgba(0,212,184,0.25);
+  border-radius:12px;
+  color:var(--teal);
+  font-family:var(--font-d);font-size:.82rem;font-weight:600;
+  letter-spacing:.05em;text-transform:uppercase;
+  cursor:pointer;transition:all .2s var(--ease);
+}
+.btn-new:hover {
+  background:rgba(0,212,184,0.15);
+  border-color:rgba(0,212,184,0.5);
+  box-shadow:0 0 24px rgba(0,212,184,0.2);
+  transform:translateY(-1px);
+}
+.btn-new svg{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;}
+
+/* Section labels */
+.sec-label {
+  font-family:var(--font-d);
+  font-size:.6rem;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--text3);
+  display:flex;align-items:center;gap:8px;
+}
+.sec-label::after {
+  content:'';flex:1;height:1px;
+  background:linear-gradient(to right,var(--edge2),transparent);
+}
+
+/* Emotion meter */
+.emo-card {
+  background:rgba(255,255,255,0.025);
+  border:1px solid var(--edge);
+  border-radius:14px;padding:16px;
+  display:flex;align-items:center;gap:12px;
+  transition:border-color .5s;
+}
+.emo-icon {
+  width:48px;height:48px;border-radius:12px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--edge2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;flex-shrink:0;
+  transition:all .5s var(--spring);
+}
+.emo-info{flex:1;min-width:0;}
+.emo-name{
+  font-family:var(--font-d);font-size:.78rem;font-weight:600;
+  color:var(--text);text-transform:capitalize;margin-bottom:7px;
+}
+.emo-track{height:3px;background:rgba(255,255,255,0.07);border-radius:99px;overflow:hidden;margin-bottom:5px;}
+.emo-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--sapphire));transition:width .8s var(--ease),background .5s;}
+.emo-pct{font-size:.65rem;color:var(--text3);}
+
+/* Tips */
+.tips-wrap{display:flex;flex-direction:column;gap:6px;}
+.tip-item {
+  display:flex;align-items:flex-start;gap:10px;
+  padding:9px 11px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid var(--edge);
+  border-left:2px solid var(--teal);
+  border-radius:0 8px 8px 0;
+  font-size:.75rem;color:var(--text2);line-height:1.55;
+  animation:tipSlide .35s var(--ease);
+}
+@keyframes tipSlide{from{opacity:0;transform:translateX(-8px);}to{opacity:1;transform:translateX(0);}}
+
+/* Crisis section */
+.crisis-box {
+  margin-top:auto;
+  background:rgba(244,63,126,0.04);
+  border:1px solid rgba(244,63,126,0.15);
+  border-radius:12px;padding:14px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.crisis-title {
+  font-family:var(--font-d);font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:rgba(244,63,126,0.7);
+}
+.crisis-link {
+  display:flex;align-items:center;gap:8px;
+  font-size:.75rem;color:var(--text2);text-decoration:none;
+  padding:6px 8px;border-radius:7px;
+  transition:background .15s;
+}
+.crisis-link:hover{background:rgba(255,255,255,0.04);color:var(--text);}
+.crisis-link strong{color:var(--text);font-weight:600;}
+
+/* ── Main content ───────────────────────────────────────────── */
+.main {
+  flex:1;display:flex;flex-direction:column;
+  min-width:0;height:100vh;
+}
+
+/* Topbar */
+.topbar {
+  height:64px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;
+  background:rgba(5,8,16,0.6);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--edge);
+  position:relative;z-index:5;
+}
+.topbar::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--teal),var(--sapphire),transparent);
+  opacity:0.4;
+}
+.menu-btn{
+  display:none;background:none;border:none;
+  flex-direction:column;gap:5px;padding:6px;
+  border-radius:8px;cursor:pointer;
+}
+.menu-btn span{display:block;width:20px;height:1.5px;background:var(--text2);border-radius:99px;}
+.topbar-info{display:flex;align-items:center;gap:12px;}
+.aria-badge {
+  display:flex;align-items:center;gap:8px;
+  padding:6px 14px;
+  background:rgba(0,212,184,0.06);
+  border:1px solid rgba(0,212,184,0.2);
+  border-radius:8px;
+}
+.aria-dot {
+  width:7px;height:7px;border-radius:50%;background:var(--teal);
+  box-shadow:0 0 8px var(--teal);
+  animation:ariaPulse 2s ease-in-out infinite;
+}
+@keyframes ariaPulse{
+  0%,100%{box-shadow:0 0 8px rgba(0,212,184,0.8);}
+  50%{box-shadow:0 0 16px rgba(0,212,184,0.4);}
+}
+.aria-name{
+  font-family:var(--font-d);font-size:.82rem;font-weight:700;
+  letter-spacing:.08em;color:var(--teal);
+}
+.topbar-title{
+  position:absolute;left:50%;transform:translateX(-50%);
+  font-family:var(--font-d);font-size:1rem;font-weight:700;
+  letter-spacing:.06em;color:var(--text);
+}
+.topbar-right{display:flex;align-items:center;gap:10px;}
+.session-tag{
+  font-size:.65rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text3);
+  padding:4px 10px;
+  border:1px solid var(--edge2);border-radius:6px;
+}
+
+/* ── Feed ───────────────────────────────────────────────────── */
+.feed {
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  padding:32px 0 16px;
+  scroll-behavior:smooth;
+  display:flex;flex-direction:column;
+}
+.feed::-webkit-scrollbar{width:4px;}
+.feed::-webkit-scrollbar-track{background:transparent;}
+.feed::-webkit-scrollbar-thumb{background:var(--edge2);border-radius:99px;}
+
+.messages {
+  width:100%;max-width:720px;
+  margin:0 auto;
+  padding:0 28px 8px;
+  display:flex;flex-direction:column;gap:8px;
+  flex:1;
+}
+
+/* Welcome */
+.welcome {
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;
+  justify-content:center;flex:1;
+  padding:40px 20px 28px;gap:20px;
+  animation:welcomeIn .8s var(--ease);
+}
+@keyframes welcomeIn{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.welcome-badge {
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;
+  background:rgba(0,212,184,0.07);
+  border:1px solid rgba(0,212,184,0.25);
+  border-radius:99px;
+  font-family:var(--font-d);font-size:.7rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--teal);
+}
+.welcome-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);display:block;}
+.welcome-title {
+  font-family:var(--font-d);
+  font-size:clamp(1.9rem,3.5vw,2.7rem);
+  font-weight:800;
+  letter-spacing:-.02em;
+  background:linear-gradient(135deg,#e8efff 20%,var(--teal) 60%,var(--sapphire) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1.15;
+}
+.welcome-sub{font-size:.9rem;color:var(--text2);max-width:400px;line-height:1.75;}
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:540px;margin-top:4px;}
+.chip{
+  padding:8px 18px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--edge2);
+  border-radius:99px;
+  font-family:var(--font-b);font-size:.8rem;
+  color:var(--text2);cursor:pointer;
+  transition:all .2s var(--ease);letter-spacing:.01em;
+}
+.chip:hover{
+  background:rgba(0,212,184,0.08);
+  border-color:rgba(0,212,184,0.35);
+  color:var(--teal);
+  transform:translateY(-2px);
+  box-shadow:0 4px 16px rgba(0,212,184,0.12);
+}
+
+/* Messages */
+.msg-group{display:flex;flex-direction:column;gap:3px;animation:msgIn .3s var(--ease);}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.msg-group.user{align-items:flex-end;}
+.msg-group.bot{align-items:flex-start;}
+
+.msg-row{display:flex;align-items:flex-end;gap:10px;max-width:82%;}
+.msg-group.user .msg-row{flex-direction:row-reverse;margin-left:auto;}
+
+/* Avatars */
+.av{
+  width:34px;height:34px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;flex-shrink:0;
+}
+.av-bot{
+  background:linear-gradient(135deg,rgba(0,212,184,0.15),rgba(79,140,255,0.15));
+  border:1px solid rgba(0,212,184,0.3);
+  font-family:var(--font-d);font-size:.65rem;font-weight:700;color:var(--teal);
+  letter-spacing:.03em;
+}
+.av-user{
+  background:linear-gradient(135deg,rgba(79,140,255,0.2),rgba(79,140,255,0.1));
+  border:1px solid rgba(79,140,255,0.3);
+  font-family:var(--font-d);font-size:.55rem;font-weight:700;color:var(--sapphire);
+  letter-spacing:.02em;
+}
+
+/* Bubbles */
+.bubble{
+  padding:14px 18px;font-size:.875rem;
+  line-height:1.75;word-break:break-word;
+  position:relative;
+}
+.bubble-bot{
+  background:var(--bot-bg);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(0,212,184,0.12);
+  border-radius:4px 16px 16px 16px;
+  color:var(--text);
+  box-shadow:0 4px 24px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.bubble-user{
+  background:var(--user-bg);
+  border:1px solid rgba(79,140,255,0.2);
+  border-radius:16px 4px 16px 16px;
+  color:var(--text);
+  box-shadow:0 4px 20px rgba(79,140,255,0.15);
+}
+.msg-time{font-size:.63rem;color:var(--text3);padding:0 4px;}
+
+/* Suggestion pills */
+.sugg-row{
+  display:flex;flex-wrap:wrap;gap:7px;
+  margin-top:8px;padding-left:44px;
+}
+.sugg-pill{
+  display:flex;align-items:center;gap:6px;
+  padding:5px 12px;
+  background:rgba(0,212,184,0.04);
+  border:1px solid rgba(0,212,184,0.15);
+  border-radius:99px;
+  font-size:.72rem;color:var(--text2);
+  transition:border-color .15s;
+}
+.sugg-pill:hover{border-color:rgba(0,212,184,0.35);color:var(--teal);}
+.sugg-pill::before{
+  content:'';width:4px;height:4px;border-radius:50%;
+  background:var(--teal);display:block;flex-shrink:0;
+}
+
+/* Typing */
+.typing-wrap{display:flex;gap:5px;align-items:center;padding:14px 18px;}
+.td{width:6px;height:6px;border-radius:50%;background:var(--teal);}
+.td:nth-child(1){animation:tdBounce 1.2s ease-in-out infinite 0s;}
+.td:nth-child(2){animation:tdBounce 1.2s ease-in-out infinite .15s;}
+.td:nth-child(3){animation:tdBounce 1.2s ease-in-out infinite .3s;}
+@keyframes tdBounce{0%,60%,100%{transform:translateY(0);opacity:.3;}30%{transform:translateY(-7px);opacity:1;}}
+
+/* Streaming cursor */
+.cursor{display:inline-block;width:2px;height:.9em;background:var(--teal);vertical-align:text-bottom;border-radius:1px;animation:curBlink .7s step-end infinite;margin-left:2px;}
+@keyframes curBlink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+/* ── Input bar ──────────────────────────────────────────────── */
+.inputbar{
+  padding:14px 28px 20px;
+  background:rgba(5,8,16,0.75);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border-top:1px solid var(--edge);
+  flex-shrink:0;
+}
+.inputbar::before{
+  content:'';display:block;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--teal),var(--sapphire),transparent);
+  opacity:0.25;margin-bottom:14px;
+}
+.input-shell{
+  display:flex;align-items:flex-end;gap:10px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--edge2);
+  border-radius:16px;
+  padding:10px 10px 10px 20px;
+  max-width:720px;margin:0 auto;
+  transition:border-color .2s,box-shadow .2s;
+}
+.input-shell:focus-within{
+  border-color:rgba(0,212,184,0.4);
+  box-shadow:0 0 0 4px rgba(0,212,184,0.07),0 0 28px rgba(0,212,184,0.1);
+}
+.input-ta{
+  flex:1;background:none;border:none;outline:none;
+  font-family:var(--font-b);font-size:.875rem;
+  color:var(--text);resize:none;max-height:150px;
+  line-height:1.6;padding:4px 0;
+}
+.input-ta::placeholder{color:var(--text3);}
+.input-actions{display:flex;align-items:center;gap:7px;flex-shrink:0;}
+
+.btn-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--edge);
+  color:var(--text2);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .18s;
+}
+.btn-icon:hover{background:rgba(0,212,184,0.08);border-color:rgba(0,212,184,0.3);color:var(--teal);}
+.btn-icon.recording{background:rgba(244,63,126,0.1);border-color:rgba(244,63,126,0.4);color:var(--rose);animation:recGlow 1s ease-in-out infinite;}
+@keyframes recGlow{0%,100%{box-shadow:0 0 0 0 rgba(244,63,126,0.3);}50%{box-shadow:0 0 0 7px rgba(244,63,126,0);}}
+
+.btn-send{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,var(--teal),var(--sapphire));
+  border:none;color:white;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;
+  box-shadow:0 4px 16px rgba(0,212,184,0.3);
+  transition:all .18s var(--ease);
+  font-family:var(--font-d);
+}
+.btn-send:hover{transform:scale(1.06);box-shadow:0 6px 24px rgba(0,212,184,0.45);}
+.btn-send:active{transform:scale(.93);}
+.btn-send:disabled{opacity:.3;transform:none;cursor:not-allowed;}
+.btn-send svg{stroke:white;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+.inputbar-note{
+  text-align:center;font-size:.67rem;color:var(--text3);
+  max-width:720px;margin:10px auto 0;letter-spacing:.02em;
+}
+
+/* Emotion toast */
+.toast{
+  position:fixed;bottom:115px;left:50%;
+  transform:translateX(-50%);
+  background:rgba(11,17,32,0.95);
+  border:1px solid var(--edge2);
+  border-radius:8px;
+  padding:8px 18px;
+  font-family:var(--font-d);font-size:.75rem;font-weight:600;
+  letter-spacing:.05em;color:var(--text2);
+  box-shadow:0 8px 32px rgba(0,0,0,.5);
+  white-space:nowrap;z-index:999;
+  animation:toastIn .3s var(--spring);
+  pointer-events:none;
+}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(8px) scale(.95);}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}}
+
+/* Robot speech bubble above robot */
+.robot-speech{
+  position:fixed;
+  right:220px;bottom:340px;
+  max-width:260px;
+  background:rgba(11,17,32,0.92);
+  border:1px solid rgba(0,212,184,0.3);
+  border-radius:14px 14px 4px 14px;
+  padding:12px 16px;
+  font-size:.78rem;color:var(--text2);line-height:1.6;
+  box-shadow:0 8px 32px rgba(0,0,0,.4);
+  z-index:12;
+  display:none;
+  backdrop-filter:blur(12px);
+  animation:speechIn .3s var(--spring);
+}
+.robot-speech.show{display:block;}
+@keyframes speechIn{from{opacity:0;transform:scale(.9) translateY(8px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.robot-speech::after{
+  content:'';position:absolute;bottom:-8px;right:20px;
+  width:16px;height:8px;
+  background:rgba(11,17,32,0.92);
+  border-right:1px solid rgba(0,212,184,0.3);
+  border-bottom:1px solid rgba(0,212,184,0.3);
+  border-radius:0 0 4px 0;
+  clip-path:polygon(0 0,100% 0,100% 100%);
+}
+.speech-label{
+  display:flex;align-items:center;gap:6px;
+  font-family:var(--font-d);font-size:.6rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:6px;
+}
+.speech-dot{width:5px;height:5px;border-radius:50%;background:var(--teal);animation:ariaPulse 1.5s ease-in-out infinite;}
+
+/* Overlay */
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(4px);
+  z-index:15;opacity:0;transition:opacity .3s;
+}
+.overlay.show{opacity:1;}
+
+/* Responsive */
+@media(max-width:900px){
+  .robot-stage{width:300px;height:420px;transform:translateX(60px);opacity:0.4;}
+  .robot-speech{right:140px;bottom:240px;max-width:200px;}
+}
+@media(max-width:768px){
+  .sidebar{position:fixed;top:0;left:0;height:100vh;transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .overlay{display:block;}
+  .menu-btn{display:flex;}
+  .robot-stage{display:none;}
+  .robot-speech{display:none!important;}
+  .messages{padding:0 14px 8px;}
+  .topbar{padding:0 18px;}
+  .topbar-title{font-size:.85rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- Background Scene -->
+<div class="scene-bg" aria-hidden="true">
+  <div class="grid-minor"></div>
+  <div class="grid-major"></div>
+  <div class="radial-vignette"></div>
+  <div class="corner-glow tl"></div>
+  <div class="corner-glow br"></div>
+</div>
+<div class="scanline" aria-hidden="true"></div>
+
+<!-- ═══════ ROBOT CHARACTER ═════════════════════════════════════ -->
+<div class="robot-stage" id="robotStage" aria-hidden="true">
+  <div class="robot-glow-ring"></div>
+  <div class="robot-shadow"></div>
+
+  <svg id="robotSvg" viewBox="0 0 320 580" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+    <defs>
+      <linearGradient id="bodyGrad" x1="60" y1="200" x2="260" y2="500" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#0f2040"/>
+        <stop offset="100%" stop-color="#060c1a"/>
+      </linearGradient>
+      <linearGradient id="headGrad" x1="80" y1="60" x2="240" y2="200" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#112040"/>
+        <stop offset="100%" stop-color="#070e1e"/>
+      </linearGradient>
+      <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#00d4b8"/>
+        <stop offset="100%" stop-color="#4f8cff"/>
+      </linearGradient>
+      <filter id="glowFilter" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="4" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="2.5" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <g class="robot-body-group">
+
+      <!-- ── Antenna ──────────────────────────────────────── -->
+      <line x1="160" y1="68" x2="160" y2="30" stroke="#1a2d50" stroke-width="4" stroke-linecap="round"/>
+      <circle class="antenna-light" cx="160" cy="22" r="10" fill="rgba(0,212,184,0.1)" stroke="url(#accentGrad)" stroke-width="1.5"/>
+      <circle class="antenna-light" cx="160" cy="22" r="5" fill="url(#accentGrad)" filter="url(#glowFilter)"/>
+      <!-- Antenna arms -->
+      <line x1="160" y1="44" x2="138" y2="34" stroke="#1a2d50" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="134" cy="32" r="4" fill="rgba(79,140,255,0.3)" stroke="#4f8cff" stroke-width="1"/>
+      <line x1="160" y1="44" x2="182" y2="34" stroke="#1a2d50" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="186" cy="32" r="4" fill="rgba(0,212,184,0.3)" stroke="#00d4b8" stroke-width="1"/>
+
+      <!-- ── Head ─────────────────────────────────────────── -->
+      <rect x="76" y="65" width="168" height="148" rx="28" fill="url(#headGrad)" stroke="#1a2d50" stroke-width="1.5"/>
+      <!-- Head edge highlight -->
+      <rect x="76" y="65" width="168" height="148" rx="28" fill="none" stroke="url(#accentGrad)" stroke-width="0.5" opacity="0.5"/>
+      <!-- Head inner panel -->
+      <rect x="92" y="80" width="136" height="118" rx="20" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+      <!-- Visor / face plate -->
+      <rect x="96" y="86" width="128" height="80" rx="16" fill="rgba(0,10,30,0.8)" stroke="rgba(0,212,184,0.2)" stroke-width="1"/>
+
+      <!-- ── Eyes ────────────────────────────────────────── -->
+      <!-- Left eye housing -->
+      <rect x="108" y="100" width="42" height="28" rx="10" fill="rgba(0,212,184,0.06)" stroke="rgba(0,212,184,0.25)" stroke-width="1" class="robot-accent"/>
+      <!-- Left eye glow bg -->
+      <ellipse cx="129" cy="114" rx="14" ry="9" fill="rgba(0,212,184,0.08)"/>
+      <!-- Left eye -->
+      <ellipse class="robot-eye" id="eyeLeft" cx="129" cy="114" rx="11" ry="8" fill="rgba(0,15,35,0.9)" stroke="#00d4b8" stroke-width="1.5" filter="url(#softGlow)"/>
+      <!-- Left iris -->
+      <circle id="irisLeft" cx="129" cy="114" r="5" fill="url(#accentGrad)" opacity="0.9" filter="url(#glowFilter)"/>
+      <circle cx="131" cy="112" r="2" fill="rgba(255,255,255,0.6)"/>
+
+      <!-- Right eye housing -->
+      <rect x="170" y="100" width="42" height="28" rx="10" fill="rgba(0,212,184,0.06)" stroke="rgba(0,212,184,0.25)" stroke-width="1" class="robot-accent"/>
+      <ellipse cx="191" cy="114" rx="14" ry="9" fill="rgba(0,212,184,0.08)"/>
+      <ellipse class="robot-eye" id="eyeRight" cx="191" cy="114" rx="11" ry="8" fill="rgba(0,15,35,0.9)" stroke="#00d4b8" stroke-width="1.5" filter="url(#softGlow)"/>
+      <circle id="irisRight" cx="191" cy="114" r="5" fill="url(#accentGrad)" opacity="0.9" filter="url(#glowFilter)"/>
+      <circle cx="193" cy="112" r="2" fill="rgba(255,255,255,0.6)"/>
+
+      <!-- Eye brow bars -->
+      <rect x="112" y="96" width="34" height="2.5" rx="1.5" fill="url(#accentGrad)" opacity="0.6"/>
+      <rect x="174" y="96" width="34" height="2.5" rx="1.5" fill="url(#accentGrad)" opacity="0.6"/>
+
+      <!-- ── Nose sensor ─────────────────────────────────── -->
+      <circle cx="160" cy="133" r="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <circle cx="160" cy="133" r="2" fill="rgba(0,212,184,0.4)"/>
+
+      <!-- ── Mouth ───────────────────────────────────────── -->
+      <!-- Mouth housing -->
+      <rect x="112" y="148" width="96" height="22" rx="8" fill="rgba(0,0,0,0.5)" stroke="rgba(0,212,184,0.2)" stroke-width="1" class="robot-accent"/>
+      <!-- Mouth bars - animated when speaking -->
+      <rect class="mouth-bar" id="mb1" x="118" y="154" width="8" height="10" rx="3" fill="#00d4b8" opacity="0.9"/>
+      <rect class="mouth-bar" id="mb2" x="130" y="152" width="8" height="14" rx="3" fill="url(#accentGrad)" opacity="0.9"/>
+      <rect class="mouth-bar" id="mb3" x="142" y="155" width="8" height="8" rx="3" fill="#00d4b8" opacity="0.9"/>
+      <rect class="mouth-bar" id="mb4" x="154" y="151" width="8" height="16" rx="3" fill="url(#accentGrad)" opacity="0.9"/>
+      <rect class="mouth-bar" id="mb5" x="166" y="154" width="8" height="10" rx="3" fill="#00d4b8" opacity="0.9"/>
+      <rect class="mouth-bar" id="mb6" x="178" y="153" width="8" height="12" rx="3" fill="url(#accentGrad)" opacity="0.9"/>
+      <rect class="mouth-bar" id="mb7" x="190" y="155" width="8" height="8" rx="3" fill="#00d4b8" opacity="0.9"/>
+
+      <!-- ── Cheek indicators ────────────────────────────── -->
+      <circle cx="93" cy="130" r="8" fill="rgba(0,212,184,0.08)" stroke="rgba(0,212,184,0.2)" stroke-width="1"/>
+      <circle cx="93" cy="130" r="4" fill="rgba(0,212,184,0.15)"/>
+      <circle cx="227" cy="130" r="8" fill="rgba(0,212,184,0.08)" stroke="rgba(0,212,184,0.2)" stroke-width="1"/>
+      <circle cx="227" cy="130" r="4" fill="rgba(0,212,184,0.15)"/>
+
+      <!-- Status line under head -->
+      <line x1="96" y1="204" x2="224" y2="204" stroke="rgba(0,212,184,0.15)" stroke-width="1"/>
+      <text x="160" y="215" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(0,212,184,0.3)" letter-spacing="3">ARIA v2.0</text>
+
+      <!-- ── Neck ────────────────────────────────────────── -->
+      <rect x="140" y="213" width="40" height="22" rx="6" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1"/>
+      <line x1="150" y1="217" x2="150" y2="231" stroke="rgba(0,212,184,0.2)" stroke-width="1"/>
+      <line x1="160" y1="217" x2="160" y2="231" stroke="rgba(0,212,184,0.15)" stroke-width="1"/>
+      <line x1="170" y1="217" x2="170" y2="231" stroke="rgba(0,212,184,0.2)" stroke-width="1"/>
+
+      <!-- ── Torso ───────────────────────────────────────── -->
+      <rect x="58" y="234" width="204" height="178" rx="26" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1.5"/>
+      <rect x="58" y="234" width="204" height="178" rx="26" fill="none" stroke="url(#accentGrad)" stroke-width="0.5" opacity="0.4" class="robot-accent"/>
+
+      <!-- Chest panel -->
+      <rect x="76" y="250" width="168" height="104" rx="16" fill="rgba(0,0,0,0.3)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+      <!-- ── Core reactor ────────────────────────────────── -->
+      <circle cx="160" cy="302" r="36" fill="rgba(0,212,184,0.03)" stroke="rgba(0,212,184,0.12)" stroke-width="1"/>
+      <circle cx="160" cy="302" r="28" fill="rgba(0,212,184,0.05)" stroke="rgba(0,212,184,0.2)" stroke-width="1"/>
+      <circle cx="160" cy="302" r="20" fill="rgba(0,10,30,0.9)" stroke="rgba(0,212,184,0.3)" stroke-width="1.5"/>
+      <circle class="robot-core-glow" cx="160" cy="302" r="24" fill="rgba(0,212,184,0.08)" filter="url(#glowFilter)"/>
+      <!-- Core inner design -->
+      <circle cx="160" cy="302" r="12" fill="rgba(0,212,184,0.15)" stroke="url(#accentGrad)" stroke-width="1.5" filter="url(#softGlow)"/>
+      <circle cx="160" cy="302" r="6" fill="url(#accentGrad)" opacity="0.8" filter="url(#glowFilter)"/>
+      <!-- Core ring ticks -->
+      <line x1="160" y1="278" x2="160" y2="284" stroke="rgba(0,212,184,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="160" y1="320" x2="160" y2="326" stroke="rgba(0,212,184,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="136" y1="302" x2="142" y2="302" stroke="rgba(0,212,184,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="178" y1="302" x2="184" y2="302" stroke="rgba(0,212,184,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+
+      <!-- Left chest indicator -->
+      <rect x="84" y="260" width="50" height="28" rx="8" fill="rgba(79,140,255,0.06)" stroke="rgba(79,140,255,0.2)" stroke-width="1"/>
+      <rect x="90" y="267" width="12" height="5" rx="2" fill="rgba(79,140,255,0.5)"/>
+      <rect x="106" y="267" width="8" height="5" rx="2" fill="rgba(79,140,255,0.3)"/>
+      <rect x="90" y="276" width="20" height="5" rx="2" fill="rgba(79,140,255,0.2)"/>
+
+      <!-- Right chest indicator -->
+      <rect x="186" y="260" width="50" height="28" rx="8" fill="rgba(0,212,184,0.06)" stroke="rgba(0,212,184,0.2)" stroke-width="1"/>
+      <rect x="192" y="267" width="12" height="5" rx="2" fill="rgba(0,212,184,0.5)"/>
+      <rect x="208" y="267" width="8" height="5" rx="2" fill="rgba(0,212,184,0.3)"/>
+      <rect x="192" y="276" width="20" height="5" rx="2" fill="rgba(0,212,184,0.2)"/>
+
+      <!-- Torso bottom vent lines -->
+      <line x1="90" y1="358" x2="230" y2="358" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      <line x1="90" y1="366" x2="230" y2="366" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      <line x1="90" y1="374" x2="230" y2="374" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      <line x1="90" y1="382" x2="230" y2="382" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+
+      <!-- ── Left arm ──────────────────────────────────────── -->
+      <!-- Shoulder -->
+      <circle cx="48" cy="264" r="22" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1.5"/>
+      <circle cx="48" cy="264" r="14" fill="rgba(255,255,255,0.02)" stroke="rgba(0,212,184,0.15)" stroke-width="1"/>
+      <circle cx="48" cy="264" r="7" fill="rgba(0,212,184,0.2)" stroke="rgba(0,212,184,0.4)" stroke-width="1"/>
+      <!-- Upper arm -->
+      <rect x="28" y="282" width="40" height="88" rx="14" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1.5" transform="rotate(-5,48,326)"/>
+      <!-- Elbow joint -->
+      <circle cx="42" cy="372" r="16" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1.5"/>
+      <circle cx="42" cy="372" r="9" fill="rgba(0,212,184,0.1)" stroke="rgba(0,212,184,0.3)" stroke-width="1"/>
+      <!-- Forearm -->
+      <rect x="22" y="384" width="38" height="74" rx="12" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1.5" transform="rotate(5,41,421)"/>
+      <!-- Circuit lines on arm -->
+      <path d="M34 300 L34 340 L42 340 L42 360" stroke="rgba(0,212,184,0.25)" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="circuit-line"/>
+      <!-- Hand -->
+      <rect x="20" y="454" width="44" height="36" rx="12" fill="url(#bodyGrad)" stroke="rgba(0,212,184,0.2)" stroke-width="1" transform="rotate(8,42,472)"/>
+      <!-- Fingers left -->
+      <rect x="22" y="488" width="10" height="22" rx="5" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1" transform="rotate(8,27,499)"/>
+      <rect x="35" y="488" width="10" height="26" rx="5" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1" transform="rotate(6,40,501)"/>
+      <rect x="48" y="488" width="10" height="24" rx="5" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1" transform="rotate(4,53,500)"/>
+
+      <!-- ── Right arm ─────────────────────────────────────── -->
+      <!-- Shoulder -->
+      <circle cx="272" cy="264" r="22" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1.5"/>
+      <circle cx="272" cy="264" r="14" fill="rgba(255,255,255,0.02)" stroke="rgba(79,140,255,0.15)" stroke-width="1"/>
+      <circle cx="272" cy="264" r="7" fill="rgba(79,140,255,0.2)" stroke="rgba(79,140,255,0.4)" stroke-width="1"/>
+      <!-- Upper arm -->
+      <rect x="252" y="282" width="40" height="88" rx="14" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1.5" transform="rotate(5,272,326)"/>
+      <!-- Elbow -->
+      <circle cx="278" cy="372" r="16" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1.5"/>
+      <circle cx="278" cy="372" r="9" fill="rgba(79,140,255,0.1)" stroke="rgba(79,140,255,0.3)" stroke-width="1"/>
+      <!-- Forearm -->
+      <rect x="260" y="384" width="38" height="74" rx="12" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1.5" transform="rotate(-5,279,421)"/>
+      <!-- Circuit lines right arm -->
+      <path d="M286 300 L286 340 L278 340 L278 360" stroke="rgba(79,140,255,0.25)" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="circuit-line" style="animation-delay:1s"/>
+      <!-- Hand -->
+      <rect x="256" y="454" width="44" height="36" rx="12" fill="url(#bodyGrad)" stroke="rgba(79,140,255,0.2)" stroke-width="1" transform="rotate(-8,278,472)"/>
+      <!-- Fingers right -->
+      <rect x="258" y="488" width="10" height="22" rx="5" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1" transform="rotate(-8,263,499)"/>
+      <rect x="271" y="488" width="10" height="26" rx="5" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1" transform="rotate(-6,276,501)"/>
+      <rect x="284" y="488" width="10" height="24" rx="5" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1" transform="rotate(-4,289,500)"/>
+
+      <!-- ── Waist connector ──────────────────────────────── -->
+      <rect x="80" y="410" width="160" height="24" rx="8" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1"/>
+      <rect x="80" y="410" width="160" height="24" rx="8" fill="none" stroke="url(#accentGrad)" stroke-width="0.5" opacity="0.3" class="robot-accent"/>
+      <line x1="100" y1="418" x2="100" y2="426" stroke="rgba(0,212,184,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="114" y1="418" x2="114" y2="426" stroke="rgba(0,212,184,0.2)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="160" y1="416" x2="160" y2="428" stroke="rgba(0,212,184,0.35)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="206" y1="418" x2="206" y2="426" stroke="rgba(79,140,255,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="220" y1="418" x2="220" y2="426" stroke="rgba(79,140,255,0.2)" stroke-width="1.5" stroke-linecap="round"/>
+
+      <!-- ── Hips ─────────────────────────────────────────── -->
+      <rect x="68" y="432" width="184" height="44" rx="16" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1.5"/>
+      <rect x="68" y="432" width="184" height="44" rx="16" fill="none" stroke="url(#accentGrad)" stroke-width="0.5" opacity="0.3" class="robot-accent"/>
+      <!-- Hip panels -->
+      <rect x="80" y="440" width="60" height="28" rx="10" fill="rgba(0,212,184,0.04)" stroke="rgba(0,212,184,0.15)" stroke-width="1"/>
+      <rect x="180" y="440" width="60" height="28" rx="10" fill="rgba(79,140,255,0.04)" stroke="rgba(79,140,255,0.15)" stroke-width="1"/>
+      <!-- Center belt piece -->
+      <rect x="148" y="444" width="24" height="20" rx="6" fill="rgba(0,212,184,0.1)" stroke="rgba(0,212,184,0.3)" stroke-width="1"/>
+      <circle cx="160" cy="454" r="5" fill="url(#accentGrad)" opacity="0.6"/>
+
+      <!-- ── Legs ────────────────────────────────────────── -->
+      <!-- Left thigh -->
+      <rect x="78" y="474" width="56" height="76" rx="16" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1.5"/>
+      <!-- Left knee -->
+      <rect x="74" y="546" width="64" height="22" rx="10" fill="url(#bodyGrad)" stroke="rgba(0,212,184,0.2)" stroke-width="1"/>
+      <!-- Left shin -->
+      <rect x="80" y="564" width="52" height="72" rx="14" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1.5"/>
+
+      <!-- Right thigh -->
+      <rect x="186" y="474" width="56" height="76" rx="16" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1.5"/>
+      <!-- Right knee -->
+      <rect x="182" y="546" width="64" height="22" rx="10" fill="url(#bodyGrad)" stroke="rgba(79,140,255,0.2)" stroke-width="1"/>
+      <!-- Right shin -->
+      <rect x="188" y="564" width="52" height="72" rx="14" fill="url(#bodyGrad)" stroke="#1a2d50" stroke-width="1.5"/>
+
+    </g><!-- /robot-body-group -->
+  </svg>
+</div>
+
+<!-- Robot speech bubble -->
+<div class="robot-speech" id="robotSpeech">
+  <div class="speech-label"><div class="speech-dot"></div>ARIA is responding</div>
+  <div id="speechText"></div>
+</div>
+
+<!-- ═══ APP SHELL ═══════════════════════════════════════════════ -->
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2a7 7 0 0 1 7 7c0 2.5-1.3 4.7-3.2 6V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2C6.3 13.7 5 11.5 5 9a7 7 0 0 1 7-7z" stroke="url(#accentGrad)" stroke-width="1.5" fill="rgba(0,212,184,0.1)"/>
+          <line x1="9" y1="21" x2="15" y2="21" stroke="url(#accentGrad)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="12" y1="18" x2="12" y2="21" stroke="url(#accentGrad)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">ARIA</div>
+      </div>
+    </div>
+    <div class="brand-tagline">AI Wellness Intelligence</div>
+
+    <button class="btn-new" onclick="startNewChat()">
+      <svg width="14" height="14" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      New Session
+    </button>
+
+    <!-- Emotion Meter -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <span class="sec-label">Emotional Scan</span>
+      <div class="emo-card" id="emoCard">
+        <div class="emo-icon" id="emoIcon">✦</div>
+        <div class="emo-info">
+          <div class="emo-name" id="emoName">Awaiting input…</div>
+          <div class="emo-track"><div class="emo-fill" id="emoFill"></div></div>
+          <div class="emo-pct" id="emoPct"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wellness Tips -->
+    <div style="display:flex;flex-direction:column;gap:10px;flex:1;">
+      <span class="sec-label">Recommendations</span>
+      <div class="tips-wrap" id="tipsWrap">
+        <div class="tip-item">Begin a conversation — ARIA will generate personalized wellness recommendations for you.</div>
+      </div>
+    </div>
+
+    <!-- Crisis Box -->
+    <div class="crisis-box">
+      <div class="crisis-title">⚠ Immediate Support</div>
+      <a class="crisis-link" href="tel:988">📞 <strong>988</strong> — Suicide &amp; Crisis Lifeline</a>
+      <a class="crisis-link" href="sms:741741">💬 Text <strong>HOME</strong> → 741741</a>
+      <a class="crisis-link" href="https://www.samhsa.gov/" target="_blank" rel="noopener">🧠 SAMHSA National Helpline</a>
+    </div>
+
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" onclick="openSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-info">
+        <div class="aria-badge">
+          <div class="aria-dot"></div>
+          <span class="aria-name">ARIA ONLINE</span>
+        </div>
+      </div>
+      <div class="topbar-title">Mental Wellness AI</div>
+      <div class="topbar-right">
+        <div class="session-tag" id="sessionTag">Session Active</div>
+      </div>
+    </header>
+
+    <!-- Feed -->
+    <div class="feed" id="feed">
+      <!-- Welcome -->
+      <div class="welcome" id="welcome">
+        <div class="welcome-badge"><span>ARIA</span> Advanced Responsive Intelligence Assistant</div>
+        <h1 class="welcome-title">How are you feeling<br>today?</h1>
+        <p class="welcome-sub">I'm ARIA — your dedicated AI wellness companion. Share anything on your mind. I'll listen deeply, understand your emotions, and offer thoughtful support.</p>
+        <div class="chips">
+          <button class="chip" onclick="chipSend(this)">I'm feeling really stressed</button>
+          <button class="chip" onclick="chipSend(this)">I'm anxious and overwhelmed</button>
+          <button class="chip" onclick="chipSend(this)">I just need to talk</button>
+          <button class="chip" onclick="chipSend(this)">I'm actually feeling great ✨</button>
+          <button class="chip" onclick="chipSend(this)">Guide me through breathing</button>
+          <button class="chip" onclick="chipSend(this)">I've been feeling lonely</button>
+        </div>
+      </div>
+      <!-- Messages -->
+      <div class="messages" id="messages"></div>
+    </div>
+
+    <!-- Input Bar -->
+    <div class="inputbar">
+      <div class="input-shell" id="inputShell">
+        <textarea
+          id="userInput"
+          class="input-ta"
+          placeholder="Tell ARIA how you're feeling…  (Enter to send · Shift+Enter for new line)"
+          rows="1"
+          maxlength="2000"
+          onkeydown="handleKey(event)"
+          oninput="growTa(this)"
+        ></textarea>
+        <div class="input-actions">
+          <button class="btn-icon" id="voiceBtn" onclick="toggleVoice()" title="Voice input">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="9" y="2" width="6" height="12" rx="3"/>
+              <path d="M5 10a7 7 0 0 0 14 0M12 19v3M8 22h8"/>
+            </svg>
+          </button>
+          <button class="btn-send" id="sendBtn" onclick="sendMessage()">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <line x1="12" y1="19" x2="12" y2="5"/>
+              <polyline points="5 12 12 5 19 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <p class="inputbar-note">ARIA is an AI wellness companion — not a substitute for professional mental health treatment. In crisis, call 988.</p>
+    </div>
+
+  </main>
+</div>
+
+<!-- Mobile overlay -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   ARIA — Complete AI Brain + Robot Animation Engine
+═══════════════════════════════════════════════════════════════ */
+
+const SYSTEM = `You are ARIA (Advanced Responsive Intelligence Assistant), a professional, warm, and deeply empathetic AI mental wellness companion. You are displayed as a robot character named ARIA in the interface.
+
+Your identity:
+- You are ARIA, a compassionate wellness AI built to support emotional health
+- Professional yet deeply human in warmth and understanding
+- Clear, precise, and thoughtful in responses
+- Never robotic or cold — always present and genuinely caring
+
+Your approach:
+1. Always FIRST acknowledge and validate what the person shared
+2. Reflect their feelings back with empathy so they feel truly heard
+3. Ask one meaningful follow-up question to deepen understanding
+4. Offer 3-4 specific, actionable wellness suggestions when appropriate
+5. If serious distress is detected, gently reference professional resources (988 lifeline)
+6. Keep responses focused: 2-4 paragraphs, conversational and clear
+7. Occasional gentle emoji is fine but not excessive
+
+IMPORTANT: At the end of every response, on a new line, include this exact tag with JSON:
+<emotion_data>{"emotion":"neutral","confidence":0.75,"tips":["Specific tip 1","Specific tip 2","Specific tip 3","Specific tip 4"]}</emotion_data>
+
+emotion must be one of: happy, sad, angry, stressed, anxious, neutral
+confidence: 0.30 to 0.99
+tips: 3-4 specific, actionable wellness recommendations matching the detected emotion`;
+
+/* State */
+let history    = [];
+let busy       = false;
+let mouthAnim  = null;
+let recog      = null;
+let recording  = false;
+let toastTimer = null;
+let msgCount   = 0;
+
+const EMOTION_META = {
+  happy:   {emoji:'😊', label:'Happy',    bar:'linear-gradient(90deg,#f59e0b,#fbbf24)', border:'rgba(245,158,11,0.35)'},
+  sad:     {emoji:'😢', label:'Sad',      bar:'linear-gradient(90deg,#4f8cff,#818cf8)', border:'rgba(79,140,255,0.35)'},
+  angry:   {emoji:'😠', label:'Frustrated',bar:'linear-gradient(90deg,#f43f7e,#ef4444)', border:'rgba(244,63,126,0.35)'},
+  stressed:{emoji:'😰', label:'Stressed', bar:'linear-gradient(90deg,#a855f7,#7c3aed)', border:'rgba(168,85,247,0.35)'},
+  anxious: {emoji:'😟', label:'Anxious',  bar:'linear-gradient(90deg,#8b5cf6,#4f8cff)', border:'rgba(139,92,246,0.35)'},
+  neutral: {emoji:'🌿', label:'Calm',     bar:'linear-gradient(90deg,#00d4b8,#4f8cff)', border:'rgba(0,212,184,0.25)'},
+};
+
+/* DOM refs */
+const get      = id => document.getElementById(id);
+const feed     = get('feed');
+const messages = get('messages');
+const welcome  = get('welcome');
+const inputEl  = get('userInput');
+const sendBtn  = get('sendBtn');
+const robot    = get('robotSvg');
+const speech   = get('robotSpeech');
+const speechTxt= get('speechText');
+
+/* Mouth bars */
+const mouths = ['mb1','mb2','mb3','mb4','mb5','mb6','mb7'].map(get);
+
+/* ── Robot Animation ──────────────────────────────────────────── */
+function startSpeaking() {
+  robot.classList.add('speaking');
+  if (mouthAnim) clearInterval(mouthAnim);
+  const heights = [10,14,8,16,10,12,8];
+  mouthAnim = setInterval(() => {
+    mouths.forEach((m, i) => {
+      if (!m) return;
+      const h = 4 + Math.round(Math.random() * 14);
+      const y = 159 - (h - 9);
+      m.setAttribute('height', h);
+      m.setAttribute('y', y);
+    });
+  }, 130);
+}
+
+function stopSpeaking() {
+  robot.classList.remove('speaking');
+  if (mouthAnim) { clearInterval(mouthAnim); mouthAnim = null; }
+  // Reset mouth bars to calm state
+  const calm = [10,14,8,16,10,12,8];
+  mouths.forEach((m, i) => {
+    if (!m) return;
+    m.setAttribute('height', calm[i]);
+    m.setAttribute('y', 159 - (calm[i] - 9));
+  });
+}
+
+function showRobotSpeech(text) {
+  // Show first 90 chars as preview in speech bubble
+  const preview = text.length > 90 ? text.slice(0, 87) + '…' : text;
+  speechTxt.textContent = preview;
+  speech.classList.add('show');
+}
+function hideRobotSpeech() {
+  speech.classList.remove('show');
+}
+
+function setRobotEmotion(emotion) {
+  // Remove old emotion classes
+  document.body.className = document.body.className.replace(/emotion-\w+/g, '');
+  document.body.classList.add('emotion-' + emotion);
+}
+
+/* ── Eye blink ────────────────────────────────────────────────── */
+function startEyeBlink() {
+  const blink = () => {
+    const eyes = [get('eyeLeft'), get('eyeRight')];
+    const irises = [get('irisLeft'), get('irisRight')];
+    eyes.forEach(e => { if(e) e.setAttribute('ry', '1'); });
+    setTimeout(() => {
+      eyes.forEach(e => { if(e) e.setAttribute('ry', '8'); });
+    }, 120);
+    setTimeout(blink, 2500 + Math.random() * 3500);
+  };
+  setTimeout(blink, 1500);
+}
+
+/* ── Textarea grow ─────────────────────────────────────────────── */
+function growTa(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 150) + 'px';
+}
+
+/* ── Keyboard ──────────────────────────────────────────────────── */
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+/* ── Chips ─────────────────────────────────────────────────────── */
+function chipSend(btn) {
+  inputEl.value = btn.textContent.trim();
+  sendMessage();
+}
+
+/* ── SEND ──────────────────────────────────────────────────────── */
+async function sendMessage() {
+  const text = inputEl.value.trim();
+  if (!text || busy) return;
+
+  busy = true;
+  sendBtn.disabled = true;
+
+  // Hide welcome
+  if (welcome && welcome.isConnected) {
+    welcome.style.transition = 'opacity .3s, transform .3s';
+    welcome.style.opacity = '0'; welcome.style.transform = 'translateY(-10px)';
+    setTimeout(() => welcome.remove(), 320);
+  }
+
+  inputEl.value = ''; inputEl.style.height = 'auto';
+
+  appendBubble('user', text);
+  history.push({ role: 'user', content: text });
+  msgCount++;
+
+  const typId = showTyping();
+  scrollFeed();
+  startSpeaking();
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM,
+        messages: history
+      })
+    });
+
+    removeEl(typId);
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error?.message || `HTTP ${res.status}`);
+    }
+
+    const data = await res.json();
+    const fullText = data.content?.[0]?.text || "I'm here with you. Can you share more about how you're feeling?";
+
+    // Parse emotion data
+    const emoMatch = fullText.match(/<emotion_data>([\s\S]*?)<\/emotion_data>/);
+    const cleanText = fullText.replace(/<emotion_data>[\s\S]*?<\/emotion_data>/g, '').trim();
+
+    let emoData = null;
+    if (emoMatch) {
+      try { emoData = JSON.parse(emoMatch[1]); } catch(e) {}
+    }
+
+    // Show speech bubble on robot
+    showRobotSpeech(cleanText);
+
+    // Stream response
+    await streamBubble(cleanText, emoData?.tips || []);
+
+    history.push({ role: 'assistant', content: cleanText });
+
+    if (emoData) {
+      updateEmotion(emoData.emotion, emoData.confidence, emoData.tips);
+      setRobotEmotion(emoData.emotion);
+    }
+
+    // Hide speech bubble after a few seconds
+    setTimeout(hideRobotSpeech, 4000);
+
+  } catch(err) {
+    removeEl(typId);
+    stopSpeaking();
+    hideRobotSpeech();
+    console.error(err);
+    const isAuth = err.message.includes('401') || err.message.includes('auth');
+    appendBubble('bot', isAuth
+      ? '⚠️ Authentication error. Please run this app via the server with a valid ANTHROPIC_API_KEY set.'
+      : "I encountered a connection issue. Please check your connection and try again. 💙");
+  }
+
+  stopSpeaking();
+  busy = false;
+  sendBtn.disabled = false;
+  inputEl.focus();
+  scrollFeed();
+}
+
+/* ── Append static bubble ──────────────────────────────────────── */
+function appendBubble(role, text) {
+  const isBot = role === 'bot';
+  const g = document.createElement('div');
+  g.className = `msg-group ${role}`;
+  const row = document.createElement('div'); row.className = 'msg-row';
+  const av  = document.createElement('div'); av.className = `av av-${role}`;
+  av.textContent = isBot ? 'AR' : 'YOU';
+  const bub = document.createElement('div'); bub.className = `bubble bubble-${role}`;
+  bub.textContent = text;
+  row.appendChild(av); row.appendChild(bub);
+  const ts = document.createElement('span'); ts.className = 'msg-time'; ts.textContent = nowTime();
+  g.appendChild(row); g.appendChild(ts);
+  messages.appendChild(g);
+  scrollFeed();
+}
+
+/* ── Stream bubble ──────────────────────────────────────────────── */
+async function streamBubble(text, tips = []) {
+  const g = document.createElement('div'); g.className = 'msg-group bot';
+  const row = document.createElement('div'); row.className = 'msg-row';
+  const av  = document.createElement('div'); av.className = 'av av-bot'; av.textContent = 'AR';
+  const bub = document.createElement('div'); bub.className = 'bubble bubble-bot';
+  bub.innerHTML = '<span class="cursor"></span>';
+  row.appendChild(av); row.appendChild(bub);
+  const ts = document.createElement('span'); ts.className = 'msg-time'; ts.textContent = nowTime();
+  g.appendChild(row); g.appendChild(ts);
+  messages.appendChild(g);
+  scrollFeed();
+
+  const words = text.split(' ');
+  let built = '';
+  for (let i = 0; i < words.length; i++) {
+    built += (i > 0 ? ' ' : '') + words[i];
+    bub.innerHTML = escHtml(built) + '<span class="cursor"></span>';
+    scrollFeed();
+    await sleep(words[i].length > 7 ? 40 : words[i].length > 3 ? 28 : 16);
+  }
+  bub.textContent = built;
+
+  if (tips.length) {
+    const pr = document.createElement('div'); pr.className = 'sugg-row';
+    tips.slice(0, 4).forEach(t => {
+      const p = document.createElement('span'); p.className = 'sugg-pill'; p.textContent = t;
+      pr.appendChild(p);
+    });
+    g.appendChild(pr);
+  }
+  scrollFeed();
+}
+
+/* ── Typing indicator ───────────────────────────────────────────── */
+function showTyping() {
+  const id = 'typ-' + Date.now();
+  const g  = document.createElement('div'); g.id = id; g.className = 'msg-group bot';
+  const row= document.createElement('div'); row.className = 'msg-row';
+  const av = document.createElement('div'); av.className = 'av av-bot'; av.textContent = 'AR';
+  const bub= document.createElement('div'); bub.className = 'bubble bubble-bot';
+  bub.innerHTML = '<div class="typing-wrap"><div class="td"></div><div class="td"></div><div class="td"></div></div>';
+  row.appendChild(av); row.appendChild(bub);
+  g.appendChild(row);
+  messages.appendChild(g);
+  scrollFeed();
+  return id;
+}
+
+/* ── Emotion update ─────────────────────────────────────────────── */
+function updateEmotion(emotion, confidence, tips) {
+  const meta = EMOTION_META[emotion] || EMOTION_META.neutral;
+  const pct  = Math.round((confidence || 0.5) * 100);
+
+  const icon = get('emoIcon');
+  icon.style.transition = 'all .2s'; icon.style.transform = 'scale(0)'; icon.style.opacity = '0';
+  setTimeout(() => {
+    icon.textContent = meta.emoji;
+    icon.style.transform = 'scale(1)'; icon.style.opacity = '1';
+    icon.style.transition = 'all .5s cubic-bezier(.34,1.56,.64,1)';
+  }, 200);
+
+  get('emoName').textContent = meta.label;
+  const fill = get('emoFill');
+  fill.style.width = pct + '%'; fill.style.background = meta.bar;
+  get('emoPct').textContent = pct + '% confidence';
+  get('emoCard').style.borderColor = meta.border;
+
+  if (tips?.length) {
+    const icons = ['💆','🌬️','🧘','🚶','💧','📓','🎵','☀️'];
+    get('tipsWrap').innerHTML = tips.map((t, i) =>
+      `<div class="tip-item">${icons[i%icons.length]} ${escHtml(t)}</div>`
+    ).join('');
+  }
+
+  showToast(meta.emoji + ' ' + meta.label + ' detected — ' + pct + '%');
+}
+
+/* ── Toast ─────────────────────────────────────────────────────── */
+function showToast(msg) {
+  document.querySelector('.toast')?.remove();
+  if (toastTimer) clearTimeout(toastTimer);
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  toastTimer = setTimeout(() => {
+    t.style.transition = 'opacity .4s,transform .4s'; t.style.opacity = '0';
+    t.style.transform = 'translateX(-50%) translateY(8px)';
+    setTimeout(() => t.remove(), 420);
+  }, 3000);
+}
+
+/* ── New chat ──────────────────────────────────────────────────── */
+function startNewChat() {
+  history = []; msgCount = 0;
+  messages.innerHTML = '';
+  stopSpeaking(); hideRobotSpeech();
+  document.body.className = '';
+
+  if (!get('welcome')) {
+    const w = document.createElement('div'); w.id = 'welcome'; w.className = 'welcome';
+    w.innerHTML = `
+      <div class="welcome-badge"><span>ARIA</span> Advanced Responsive Intelligence Assistant</div>
+      <h1 class="welcome-title">How are you feeling<br>today?</h1>
+      <p class="welcome-sub">I'm ARIA — your dedicated AI wellness companion. Share anything on your mind. I'll listen deeply, understand your emotions, and offer thoughtful support.</p>
+      <div class="chips">
+        <button class="chip" onclick="chipSend(this)">I'm feeling really stressed</button>
+        <button class="chip" onclick="chipSend(this)">I'm anxious and overwhelmed</button>
+        <button class="chip" onclick="chipSend(this)">I just need to talk</button>
+        <button class="chip" onclick="chipSend(this)">I'm actually feeling great ✨</button>
+        <button class="chip" onclick="chipSend(this)">Guide me through breathing</button>
+        <button class="chip" onclick="chipSend(this)">I've been feeling lonely</button>
+      </div>`;
+    feed.insertBefore(w, messages);
+  }
+
+  get('emoIcon').textContent = '✦'; get('emoName').textContent = 'Awaiting input…';
+  get('emoFill').style.width = '0%'; get('emoPct').textContent = '';
+  get('emoCard').style.borderColor = '';
+  get('tipsWrap').innerHTML = '<div class="tip-item">Begin a conversation — ARIA will generate personalized wellness recommendations for you.</div>';
+  closeSidebar(); inputEl.focus();
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────── */
+function openSidebar() {
+  get('sidebar').classList.add('open'); get('overlay').classList.add('show');
+}
+function closeSidebar() {
+  get('sidebar').classList.remove('open'); get('overlay').classList.remove('show');
+}
+
+/* ── Voice ─────────────────────────────────────────────────────── */
+function setupVoice() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { get('voiceBtn').style.opacity='.3'; get('voiceBtn').style.pointerEvents='none'; return; }
+  recog = new SR(); recog.lang='en-US'; recog.interimResults=true;
+  recog.onresult = e => { inputEl.value = Array.from(e.results).map(r=>r[0].transcript).join(''); growTa(inputEl); };
+  recog.onend = () => { recording=false; get('voiceBtn').classList.remove('recording'); if(inputEl.value.trim()) sendMessage(); };
+  recog.onerror = () => { recording=false; get('voiceBtn').classList.remove('recording'); };
+}
+function toggleVoice() {
+  if (!recog) return;
+  if (recording) { recog.stop(); }
+  else { recording=true; get('voiceBtn').classList.add('recording'); inputEl.value=''; recog.start(); }
+}
+
+/* ── Utils ─────────────────────────────────────────────────────── */
+const scrollFeed = () => feed.scrollTo({top:feed.scrollHeight,behavior:'smooth'});
+const removeEl   = id => get(id)?.remove();
+const sleep      = ms => new Promise(r => setTimeout(r, ms));
+const nowTime    = () => new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+const escHtml    = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ── Init ─────────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  setupVoice();
+  startEyeBlink();
+  inputEl.focus();
+});
+</script>
+</body>
+</html>
